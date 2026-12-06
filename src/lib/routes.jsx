@@ -16,6 +16,8 @@ import Forbidden from "../Pages/Forbidden.jsx";
 import NotFound from "../Pages/NotFound.jsx";
 import * as AuthService from "./../services/auth.service.js";
 
+import ModeratorProducts from "./../Pages/Dashboard/moderator/products/page.jsx";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -63,7 +65,7 @@ const router = createBrowserRouter([
           { index: true, loader: () => redirect("home") },
           { path: "home", element: <div>Home Page</div> },
           { path: "orders", element: <div>Orders Page</div> },
-          { path: "products", element: <div>Products Page</div> },
+          { path: "products", element: <ModeratorProducts /> },
         ],
       },
     ],

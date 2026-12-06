@@ -1,9 +1,15 @@
-import React from 'react'
+import ModeratorProductsTable from "../../../../Components/Templates/Dashboard/templates/moderator/products/ModeratorProductsTable";
+// import PageLabel from "./../../../../Components/Templates/Dashboard/ui/PageLabel";
+import PageLabel from "../../../../Components/Templates/Dashboard/ui/PageLable"
 
-const page = () => {
+
+const ModeratorProducts = () => {
   return (
-    <div>page</div>
-  )
-}
+    <div className="space-y-10">
+      <PageLabel label="مدیریت محصولات فروشگاه" />
+      <ModeratorProductsTable />
+    </div>
+  );
+};
 
-export default page
+export default ModeratorProducts;
