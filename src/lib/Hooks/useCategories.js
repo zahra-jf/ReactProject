@@ -6,19 +6,29 @@ const useCategories = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    let mounted = true;
+
     const fetchData = async () => {
       try {
         const res = await getAllCategories();
 
-        setCategories(res?.data?.categories || []);
+        if (mounted) {
+          console.log(res);
+
+          setCategories(res?.data?.categories || []);
+        }
       } catch (err) {
-        console.log(err);
+        mounted && console.log(err);
       } finally {
-        setIsLoading(false);
+        mounted && setIsLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return { categories, isLoading };
