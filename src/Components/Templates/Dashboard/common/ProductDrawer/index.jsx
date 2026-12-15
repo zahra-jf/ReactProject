@@ -4,6 +4,7 @@ import useProductForm from "../../../../../lib/Hooks/useProductForm";
 import createProduct from "../../../../../services/product.service";
 import Drawer from "../Drawer";
 import CascadeCategories from "./CascadeCategories";
+import DynamicKeyValueFields from "./DynamicKeyValueFields";
 import ProductDrawerInput from "./ProductDrawerInput";
 
 const ProductDrawer = ({ isOpen, onToggle }) => {
@@ -99,6 +100,26 @@ const ProductDrawer = ({ isOpen, onToggle }) => {
             />
           )}
         </div>
+
+        <DynamicKeyValueFields
+          title="ویژگی های فیلتری"
+          items={form.filterValues}
+          onAdd={() => addPair("filterValues")}
+          onRemove={(index) => removePair("filterValues", index)}
+          onChange={(index, key, value) =>
+            updatePair("filterValues", index, key, value)
+          }
+        />
+
+        <DynamicKeyValueFields
+          title="ویژگی های سفارشی"
+          items={form.customFields}
+          onAdd={() => addPair("customFields")}
+          onRemove={(index) => removePair("customFields", index)}
+          onChange={(index, key, value) =>
+            updatePair("customFields", index, key, value)
+          }
+        />
 
         <div>
           <label htmlFor="product-details"> توضیحات محصول </label>
