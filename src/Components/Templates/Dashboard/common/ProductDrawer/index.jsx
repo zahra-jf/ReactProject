@@ -6,6 +6,7 @@ import Drawer from "../Drawer";
 import CascadeCategories from "./CascadeCategories";
 import DynamicKeyValueFields from "./DynamicKeyValueFields";
 import ProductDrawerInput from "./ProductDrawerInput";
+import SellerFields from "./SellerFields";
 
 const ProductDrawer = ({ isOpen, onToggle }) => {
   const { isLoading: categoriesIsLoading, categories } = useCategories();
@@ -100,6 +101,13 @@ const ProductDrawer = ({ isOpen, onToggle }) => {
             />
           )}
         </div>
+
+        <SellerFields
+          sellers={form.sellers}
+          onAdd={addSeller}
+          onChange={updateSeller}
+          onRemove={removeSeller}
+        />
 
         <DynamicKeyValueFields
           title="ویژگی های فیلتری"
